@@ -6,6 +6,7 @@ from langgraph.runtime import get_runtime
 
 from app.domains.chat.tools.charts import bar_chart, table_chart
 from app.domains.chat.tools.context import ToolContext
+from app.domains.crawler.enums import CompanySize
 
 
 @tool(
@@ -64,7 +65,7 @@ async def get_company_profile(name: str, top: int = 10) -> dict[str, Any]:
         "status": "found",
         "company_id": profile.company_id,
         "name": profile.name,
-        "size_type": profile.size_type,
+        "size_type": CompanySize(profile.size_type).label,
         "employee_count": profile.employee_count,
         "industry": profile.industry,
         "homepage": profile.homepage,
@@ -147,7 +148,7 @@ async def compare_companies(names: list[str], top: int = 10) -> dict[str, Any]:
         "companies": [
             {
                 "name": company.name,
-                "size_type": company.size_type,
+                "size_type": CompanySize(company.size_type).label,
                 "postings": company.posting_count,
                 "skills": [
                     {
@@ -209,7 +210,7 @@ async def get_similar_companies(name: str, top: int = 5) -> dict[str, Any]:
             {
                 "rank": item.rank,
                 "name": item.name,
-                "size_type": item.size_type,
+                "size_type": CompanySize(item.size_type).label,
                 "score": item.score,
                 "shared_skills": item.shared_skills,
             }

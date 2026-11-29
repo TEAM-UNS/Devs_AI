@@ -105,7 +105,7 @@ async def search_companies(
             {
                 "company_id": hit.company_id,
                 "name": hit.name,
-                "size_type": hit.size_type,
+                "size_type": CompanySize(hit.size_type).label,
                 "industry": hit.industry,
                 "postings": hit.posting_count,
                 "evidence": hit.evidence,

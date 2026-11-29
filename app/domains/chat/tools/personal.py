@@ -13,6 +13,8 @@ from app.domains.crawler.enums import CareerLevel, TechField
     "analyze_skill_gap",
     description=(
         "사용자가 가진 기술과 채용공고가 요구하는 기술을 비교해 부족한 것을 찾는다. "
+        "missing 의 share 는 analyzed_postings 대비다. "
+        "coverage 는 공고들이 요구한 기술 언급 중 보유 기술이 차지하는 비율이다. 공고 비율이나 분석 범위가 아니다. "
         "skills 를 비우면 사용자 프로필의 보유 스킬을 쓴다. "
         "'내가 뭘 더 배워야 해' 같은 질문에 쓴다."
     ),
