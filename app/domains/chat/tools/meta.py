@@ -11,6 +11,7 @@ from app.domains.chat.tools.context import ToolContext
     "get_data_coverage",
     description=(
         "우리가 가진 데이터의 범위를 돌려준다. 수집 기간·공고 수·직군 분포다. "
+        "total_postings · by_field · company_count 는 전체 수집 기간 누적이고, 진행 중 공고 수는 active_postings 뿐이다. "
         "'데이터가 얼마나 있냐', '믿을 만하냐' 같은 질문이나 답변의 신뢰도를 밝힐 때 쓴다."
     ),
 )

@@ -6,7 +6,7 @@ from langgraph.runtime import get_runtime
 
 from app.domains.chat.tools.charts import bar_chart
 from app.domains.chat.tools.context import ToolContext
-from app.domains.crawler.enums import Requirement, TechField
+from app.domains.crawler.enums import CompanySize, Requirement, TechField
 
 
 @tool(
@@ -52,7 +52,7 @@ async def get_skill_demand(skill: str) -> dict[str, Any]:
         "skill": result.skill,
         "total_postings": result.total_postings,
         "by_field": result.by_field,
-        "by_size": result.by_size,
+        "by_size": {CompanySize(k).label: v for k, v in result.by_size.items()},
         "by_career": result.by_career,
         "by_requirement": result.by_requirement,
     }
