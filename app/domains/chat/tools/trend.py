@@ -25,6 +25,7 @@ from app.domains.chat.periods import Period, preceding, resolve, span_label
     "get_popular_skills",
     description=(
         "채용공고에서 많이 요구하는 기술을 공고 수 순으로 돌려준다. "
+        "share 는 analyzed_postings(조건에 맞고 기술이 하나라도 잡힌 공고) 대비이고 total_postings 대비가 아니다. "
         "field 를 주면 그 직군만, 없으면 전체를 본다. "
         "period 는 달력 기준이다. week 는 직전 완료 주(월~일)로 주간 리포트와 같은 구간이고, "
         "month 는 직전 완료 월이다. '이번 주' · '지난달' 처럼 기간을 말하면 period 를, "
@@ -97,7 +98,8 @@ async def get_popular_skills(
 @tool(
     "get_rising_skills",
     description=(
-        "급상승·급하락한 기술을 돌려준다. 직전 기간에 없다가 새로 나타난 기술은 newcomers 로 따로 준다. "
+        "급상승한 기술을 돌려준다. 하락한 기술은 돌려주지 않는다. 직전 기간에 없다가 새로 나타난 기술은 newcomers 로 따로 준다. "
+        "newcomers 의 share 는 최근 기간 전체 공고(recent_postings) 대비다. "
         "period 는 달력 기준이다. week 는 직전 완료 주(월~일)로 주간 리포트와 같은 구간이고 그 전 주와 비교한다. "
         "'이번 주 뜨는 기술' 처럼 기간을 말하면 period 를, '최근 7일' 처럼 일수를 말하면 window_days 를 쓴다. "
         "둘 다 주면 period 가 이긴다."
@@ -255,7 +257,7 @@ async def compare_segments(
         "days": None if window else days,
         "segments": [
             {
-                "segment": segment.segment,
+                "segment": CompanySize(segment.segment).label if result.group_by == "size" else segment.segment,
                 "postings": segment.posting_count,
                 "skills": [
                     {"name": skill.skill, "postings": skill.posting_count}

@@ -11,6 +11,17 @@ class CompanySize(StrEnum):
     ENTERPRISE = "enterprise"
     UNKNOWN = "unknown"
 
+    @property
+    def label(self) -> str:
+        return {
+            CompanySize.STARTUP: "스타트업",
+            CompanySize.SMALL: "소기업",
+            CompanySize.MEDIUM: "중소기업",
+            CompanySize.LARGE: "중견기업",
+            CompanySize.ENTERPRISE: "대기업",
+            CompanySize.UNKNOWN: "미상",
+        }[self]
+
 
 class TechField(StrEnum):
     BACKEND = "backend"
